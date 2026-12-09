@@ -559,14 +559,20 @@ html{scroll-behavior:smooth}
             <li>Proposed plugin API contracts to platform leads: a capability-manifest schema declaring each plugin's data reads, writes and events, plus a versioning policy enforced in CI. It came out of finding five packages consuming login state five different ways.</li>
           </ul>
 
-          <p class="sub">Event matchmaking &mdash; gamescom asia, G-STAR</p>
+          <p class="sub">Xsolla Access &mdash; event matchmaking (gamescom asia, G-STAR, Develop:Brighton)</p>
           <ul class="obj">
-            <li>Selected as the dedicated engineer for an invite-only B2B matchmaking platform in Go, PostgreSQL and Docker. Built the live venue display and owned QA across live events, catching 18 bugs and driving 9 to fixes, including a seat-lock failure traced to two conflicting features and reproduced in a Go test.</li>
+            <li>Selected as the dedicated engineer for an invite-only B2B matchmaking platform in Go, PostgreSQL and React. I own the seating algorithm, the staff admin tools and QA across live events, and built the live venue display.</li>
+            <li>Built a matching simulator that replays anonymized rosters from five past events through the production algorithm, side by side with the seating staff actually used. The product lead annotated the results; I turned her 38 findings into 8 scoped engineering stories, then re-ran the Cologne event under her rules. Repeat company meetings fell from 61 to 0 and filler pairings from 21 to 0, with every table still filled.</li>
+            <li>Owned QA across live events, catching 18 bugs and driving 9 to fixes, including a seat-lock failure traced to two conflicting features and reproduced in a Go test.</li>
             <li>Built a 57-test Playwright suite against the real API and database, covering concurrent staff edits, failure drills (API restart, slow network, offline devices) and event-scale load. It gave the team the evidence behind G-STAR's go/no-go decision.</li>
-            <li>Built a matching simulator that runs anonymized real rosters through the algorithm before each event, surfacing unmatched attendees and scoring problems ahead of time.</li>
+            <li>Wrote the production data restore for a lost event, 30 guests and 300+ related records, as a single console-safe SQL statement. It runs as a dry run with 17 built-in checks, backed by a 236-case test harness covering refusal paths, permissions and rollback.</li>
+            <li>Traced an identity mismatch where users who registered before signing in kept random IDs instead of their Xsolla ID. Mapped the impact across 63 foreign keys in 46 tables, found an account-takeover risk in the email matching, and wrote the repair design, now with database review.</li>
+            <li>Building the next version of the seating engine: staff pin pairs by priority, the engine seats them first and fills the rest around them, and approved repeats are honoured exactly once, built as a three-part stack of engine, API and admin panel. Race conditions between concurrent staff edits are closed by re-checking state inside a session lock, each one reproduced first in a failing test. Both are in review.</li>
+            <li>Hold changes to over 90% coverage across 14 merge requests, with cognitive-complexity refactors keeping the Sonar quality gate green, and built a local check that predicts Sonar gate failures before CI.</li>
           </ul>
 
           <div class="metrics">
+            <div class="metric"><b>61&rarr;0</b><small>Repeat meetings, Cologne re-run under new rules</small></div>
             <div class="metric"><b>57</b><small>Playwright tests against the real stack</small></div>
             <div class="metric"><b>18</b><small>Bugs caught live, 9 driven to fixes</small></div>
             <div class="metric"><b>&lt;60ms</b><small>p95 under event-scale load</small></div>
