@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gloria Shin Portfolio</title>
-<meta name="description" content="Gloria Shin is a full-stack engineer in Los Angeles building live event platforms, mobile games and community apps in Go, TypeScript and React.">
+<meta name="claude:search" content="The personal portfolio site of Gloria Shin, a software engineer in Los Angeles working on LLM evaluation, Go and TypeScript systems. Visitors scroll through her skills, two engineering internships, projects including a grounded PDF spec-extraction pipeline and a real-time computer graphics section, and an art section of 3D modeling, concept art and kinetic sculpture. The hero runs an animated pastel WebGL wash and the projects section has an interactive teapot viewer you can drag to rotate and switch shading modes on. Reads as a game-inspired HUD laid over soft paper colors.">
+<meta name="description" content="Gloria Shin is a software engineer in Los Angeles working on LLM evaluation and production Go and TypeScript systems, from live event platforms to real-time graphics.">
 <meta property="og:title" content="Gloria Shin">
-<meta property="og:description" content="Full-stack engineer. Live event platforms, mobile games, community apps, and real-time graphics.">
+<meta property="og:description" content="Software engineer. LLM evaluation, live event platforms, mobile games, and real-time graphics.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.gloriashin.me/">
 <link rel="canonical" href="https://www.gloriashin.me/">
@@ -469,7 +470,7 @@ html{scroll-behavior:smooth}
           <span class="tag">Los Angeles, CA &middot; B.S. Computer Science, University of Utah</span>
         </div>
         <h1>Gloria <em>Shin</em></h1>
-        <p class="hero__role">Full-stack engineer &nbsp;/&nbsp; Go &middot; React &middot; AI tooling</p>
+        <p class="hero__role">Full-stack engineer &nbsp;/&nbsp; LLM evaluation &middot; Go &middot; TypeScript</p>
         <p class="hero__blurb">I build systems that have to hold up in front of real people: live event platforms, multiplayer mobile games, community apps. Different products, same standard.</p>
         <div class="hero__cta">
           <a class="btn btn--hot" href="#projects">See the work</a>
@@ -484,7 +485,7 @@ html{scroll-behavior:smooth}
         </div>
         <dl style="margin:0">
           <div class="stat"><dt>Current</dt><dd>AI Software Engineer Intern<span>Xsolla, Los Angeles</span></dd></div>
-          <div class="stat"><dt>Shipping</dt><dd>2.9+ years in production<span>Enterprise web, live events, mobile</span></dd></div>
+          <div class="stat"><dt>Shipping</dt><dd>Nearly 3 years, two internships<span>Enterprise web, live events, mobile, LLM evaluation</span></dd></div>
           <div class="stat"><dt>Ships in</dt><dd>Go &middot; TypeScript &middot; React<span>Plus PostgreSQL, Java, Python, C/C++</span></dd></div>
           <div class="stat"><dt>Degree</dt><dd>B.S. Computer Science<span>University of Utah, 3.8 GPA, Dec 2025</span></dd></div>
           <div class="stat"><dt>Method</dt><dd>Full stack, agent-assisted<span>Claude Code and MCP for speed; architecture and review stay mine</span></dd></div>
@@ -504,8 +505,8 @@ html{scroll-behavior:smooth}
       </div>
       <div class="loadout">
         <div class="panel slot slot--focus">
-          <h3>AI &amp; agentic tools</h3>
-          <ul class="chips"><li>Claude Code</li><li>GitHub Copilot</li><li>Windsurf</li><li>v0.dev</li><li>MCP</li><li>Prompt engineering</li><li>AI-assisted scaffolding</li></ul>
+          <h3>AI &amp; LLM</h3>
+          <ul class="chips"><li>Claude API</li><li>Structured outputs</li><li>Anthropic TypeScript SDK</li><li>Zod</li><li>LLM evaluation</li><li>Gold labeling</li><li>Held-out splits</li><li>Hallucination &amp; abstention metrics</li><li>Source-grounding checks</li><li>MCP</li><li>Claude Code</li><li>GitHub Copilot</li><li>Windsurf</li><li>v0.dev</li><li>Prompt engineering</li><li>AI-assisted scaffolding</li></ul>
         </div>
         <div class="panel slot">
           <h3>Languages</h3>
@@ -521,11 +522,11 @@ html{scroll-behavior:smooth}
         </div>
         <div class="panel slot">
           <h3>Infrastructure</h3>
-          <ul class="chips"><li>Docker</li><li>Docker Compose</li><li>PostgreSQL</li><li>Liquibase</li><li>GitLab CI/CD</li><li>Jenkins</li><li>Vercel</li><li>AWS RDS</li><li>Neon</li><li>WSO2 Gateway</li></ul>
+          <ul class="chips"><li>Docker</li><li>Docker Compose</li><li>PostgreSQL</li><li>Neo4j</li><li>Liquibase</li><li>GitLab CI/CD</li><li>Jenkins</li><li>Vercel</li><li>AWS RDS</li><li>Neon</li><li>WSO2 Gateway</li></ul>
         </div>
         <div class="panel slot">
           <h3>Observability &amp; APIs</h3>
-          <ul class="chips"><li>Datadog</li><li>OpenTelemetry</li><li>Structured logging</li><li>REST</li><li>OpenAPI</li><li>Firebase Auth</li><li>JWT</li><li>CSRF protection</li></ul>
+          <ul class="chips"><li>Datadog</li><li>OpenTelemetry</li><li>Structured logging</li><li>REST</li><li>OpenAPI</li><li>Firebase Auth</li><li>JWT</li><li>CSRF protection</li><li>Git</li><li>Jira</li><li>Confluence</li></ul>
         </div>
       </div>
     </div>
@@ -552,8 +553,9 @@ html{scroll-behavior:smooth}
 
           <p class="sub">Plugin platform readiness</p>
           <ul class="obj">
-            <li>Built reference plugins on two internal platforms, a React storefront builder and an Expo React Native app, following only the written developer path with Claude Code and MCP agent skills. Logged 50+ friction points, including a CLI bug that crashed plugins and docs that no longer matched the code.</li>
-            <li>Turned those friction logs into automated readiness evals: a fresh AI agent rebuilds the plugin from the docs alone and is scored against checkpoints across multiple models. Results land in a Neo4j graph, with Playwright and a Python doc-drift checker covering the deterministic checks.</li>
+            <li>Built reference plugins on two internal platforms, a React storefront builder and an Expo React Native app, following only the written developer path with Claude Code and MCP agent skills. Logged 70+ friction points, including a CLI bug that silently dropped plugin text fields and docs that no longer matched the code.</li>
+            <li>Turned those friction logs into 12 automated readiness checkpoints: a fresh AI agent rebuilds the plugin from the docs alone and is scored against them across multiple models, alongside a Python checker that runs against GitHub and Confluence, with Playwright and a doc-drift checker covering the deterministic parts. Results land in a Neo4j graph.</li>
+            <li>Over 8 runs and 5 check versions, passing checks went from 1 of 10 to 6 of 12, and I wrote doc fixes for all 11 failing checks.</li>
             <li>Proposed plugin API contracts to platform leads: a capability-manifest schema declaring each plugin's data reads, writes and events, plus a versioning policy enforced in CI. It came out of finding five packages consuming login state five different ways.</li>
           </ul>
 
@@ -568,7 +570,8 @@ html{scroll-behavior:smooth}
             <div class="metric"><b>57</b><small>Playwright tests against the real stack</small></div>
             <div class="metric"><b>18</b><small>Bugs caught live, 9 driven to fixes</small></div>
             <div class="metric"><b>&lt;60ms</b><small>p95 under event-scale load</small></div>
-            <div class="metric"><b>50+</b><small>Developer friction points logged</small></div>
+            <div class="metric"><b>70+</b><small>Developer friction points logged</small></div>
+            <div class="metric"><b>1&rarr;6</b><small>Readiness checks passing, over 8 runs</small></div>
           </div>
         </div>
 
@@ -603,12 +606,38 @@ html{scroll-behavior:smooth}
           <div class="rule"></div>
           <span class="tag tag--violet">03 &middot; Projects</span>
           <h2>Built and shipped</h2>
-          <p>From web and mobile apps to computer graphics experiments.</p>
+          <p>From LLM evaluation to web and mobile apps to computer graphics experiments.</p>
         </div>
         <a class="btn btn--ghost btn--sm" href="https://github.com/bestcreator01">All repositories</a>
       </div>
 
-      <p class="sub">Computer graphics &mdash; CS5610, 2025</p>
+      <p class="sub">AI and evaluation &mdash; 2026</p>
+
+      <article class="panel work viewer">
+        <div class="viewer__in">
+          <div class="work__meta">
+            <h3>spec-extract</h3>
+            <span class="tag tag--magenta">Dec 2026</span>
+          </div>
+          <p>Grounded spec extraction from vendor PDFs. It pulls typed specs out of public data center datasheets &mdash; GPU servers, UPS, generators, cooling &mdash; through Claude structured outputs, where every value has to cite a verbatim quote and a page number, and a checker in code verifies the quote, the value and the unit conversion before the value is accepted.</p>
+          <p>The point was measuring it rather than trusting it. I built an eval harness over 23 hand-labeled datasheets tracking field accuracy, hallucination rate, abstention and grounding pass rate. On two held-out rounds labeled before extraction, 10 sheets from 10 vendors never used in development, 69 of 70 fields came back correct and none of the 13 unstated fields were filled in.</p>
+          <p>Error analysis is where it got interesting: the model was converting kVA to kW without a power factor. Redefining that one field cut hallucinated values from 2 of 12 to 0.</p>
+
+          <div class="metrics">
+            <div class="metric"><b>69/70</b><small>Held-out fields correct, two blind rounds</small></div>
+            <div class="metric"><b>0/13</b><small>Unstated fields invented</small></div>
+            <div class="metric"><b>93.4%</b><small>Grounding pass rate on dev</small></div>
+            <div class="metric"><b>23</b><small>Hand-labeled datasheets in the harness</small></div>
+          </div>
+
+          <div class="proj__links" style="margin-top:18px">
+            <a class="btn btn--hot btn--sm" href="https://github.com/bestcreator01/spec-extract">Source</a>
+            <span class="tag">TypeScript &middot; Claude API &middot; Zod</span>
+          </div>
+        </div>
+      </article>
+
+      <p class="sub">Computer graphics &mdash; 2025</p>
 
       <article class="panel work viewer">
           <div class="viewer__in">
@@ -629,7 +658,7 @@ html{scroll-behavior:smooth}
               <h3>Shading sandbox</h3>
               <span class="tag tag--magenta">Drag to rotate</span>
             </div>
-            <p>The Utah teapot, modeled a few buildings over from where I took this class, with the same texture, normal and cube maps from my CS5610 assignments, running live in your browser. Shaded is the bare Blinn-Phong pass, lit from the eye, with the red diffuse and shininess straight out of my fragment shader. Textured adds a diffuse and specular map. Displaced is the tessellation assignment: a flat, heavily subdivided quad with my normal and displacement maps pushing a teapot out of it, which is worth a look under Wireframe. Environment reflects a cube map off the body. Wireframe shows what the shading is actually sitting on.</p>
+            <p>The Utah teapot, modeled a few buildings over from where I took this class, with the same texture, normal and cube maps from my Computer Graphics assignments, running live in your browser. Shaded is the bare Blinn-Phong pass, lit from the eye, with the red diffuse and shininess straight out of my fragment shader. Textured adds a diffuse and specular map. Displaced is the tessellation assignment: a flat, heavily subdivided quad with my normal and displacement maps pushing a teapot out of it, which is worth a look under Wireframe. Environment reflects a cube map off the body. Wireframe shows what the shading is actually sitting on.</p>
         </div>
       </article>
 
@@ -894,7 +923,7 @@ html{scroll-behavior:smooth}
           <p>I did not start in computer science. I started in film and media arts, because making things is the part I have never been able to put down. In 2020 that meant 3D modeling and concept art, and getting completely absorbed in how digital shapes, lighting and materials are constructed behind the scenes. An intro Python course in fall 2021 turned out to be the most fun I had had in ages, so I switched to computer science the following spring.</p>
           <p>The art side never went anywhere. In 2024, several semesters into the degree and already interning, I was still signing up for kinetic arts and embedded systems: a mirror that reads your face, a paper flower wired to an Arduino, a shark that glows in the dark. I like the problems that sit between the two.</p>
           <p>These days I work at Xsolla in Los Angeles, where I have been the dedicated engineer on an invite-only B2B matchmaking platform that ran at gamescom asia and G-STAR, and have spent the rest of my time stress-testing our plugin platform the way an outside developer would experience it. Before that I spent two and a half years on enterprise Angular and Spring Boot at the University of Utah.</p>
-          <p>I use AI tools like Claude Code, Copilot and Windsurf to move faster, but architecture, testing and code review stay in my own hands. I write tests first and think like a tester: ID swaps, tampered requests, the edge case nobody wrote down. Mostly I am drawn to projects that solve a real problem for real people.</p>
+          <p>I use AI tools like Claude Code, MCP, Copilot and Windsurf to move faster, but architecture, testing and code review stay in my own hands. Lately that has turned into measuring the models themselves: gold labels, held-out splits, and checking every extracted value against the page it came from. I write tests first and think like a tester: ID swaps, tampered requests, the edge case nobody wrote down. Mostly I am drawn to projects that solve a real problem for real people.</p>
         </div>
         <div class="panel origin">
           <h3>Timeline</h3>
