@@ -1,23 +1,24 @@
-# Handoff: finish deploying the portfolio redesign
+# Handoff: gloriashin.me
 
 For a local agent with a terminal, git credentials and a browser. Everything
-below runs in `~/portfolio` on this machine.
+below runs in `~/portfolio`.
 
 ## Where things stand
 
-- `main` is at `3f3717a` — still the **old v0 Next.js app**. gloriashin.me
-  currently serves that.
-- `redesign-2026` is at `3cd0109` — the static redesign. It is pushed to
-  `origin/redesign-2026`. A PR may already be open; it has **not** been merged.
-- `index.html` has **uncommitted changes** on `redesign-2026`: the December
-  2026 résumé update (spec-extract project, AI/LLM skills, revised Xsolla
-  metrics).
+The static redesign is **live**. `main` carries it (PR #1 merged in November,
+PR #2 with the December résumé update merged after). Vercel deploys `main` to
+gloriashin.me automatically.
 
-So: one commit to make, one push, one merge.
+**Pull before you branch.** This clone sat three weeks behind `origin/main` and
+that stale ref caused a wrong diagnosis once already.
 
-## What this repo is now
+```bash
+git checkout main && git pull
+```
 
-Static site, no build step, no dependencies.
+## What this repo is
+
+Static site. No build step, no dependencies, no framework.
 
 ```
 index.html      the entire page — markup, styles, scripts
@@ -26,91 +27,70 @@ img/gfx/        teapot mesh, texture/normal/displacement maps, cube map faces
 vercel.json     static config, long cache on /img
 ```
 
-The Next.js app (`app/`, `components/`, `package.json`, configs) was removed in
-`3cd0109`. It is in git history. **Do not restore it or add a build step.**
+The v0 Next.js app (`app/`, `components/`, `package.json`, configs) was removed
+in `3cd0109` and is in git history. **Do not restore it or add a build step.**
 
-## Tasks
-
-### 1. Commit and push the résumé update
+## Normal change flow
 
 ```bash
-cd ~/portfolio
-git add index.html
-git commit -m "Update content from December 2026 resume
-
-Adds spec-extract as the lead project with its eval metrics, reframes the
-AI skills around LLM evaluation, and updates the Xsolla readiness numbers."
-git push
+git checkout main && git pull
+git checkout -b <topic>
+# edit index.html
+git add -A && git commit -m "..."
+git push -u origin <topic>
 ```
 
-### 2. Merge to main
+Open the PR, check the Vercel preview, merge. The merge is the moment the live
+site changes.
 
-Via the PR on GitHub (preferred — gives a reviewable diff and a Vercel preview):
-<https://github.com/bestcreator01/portfolio/compare/main...redesign-2026>
+## Verifying a deploy
 
-Or locally:
+- Hero shader animates (pastel wash: pink, yellow, lilac). It falls back to a
+  CSS gradient where WebGL is unavailable — that fallback is intentional.
+- Projects → Computer graphics: the teapot viewer loads, drags to rotate, and
+  all four shading modes plus Wireframe work. It needs `fetch()` over HTTP and
+  will not work from `file://` — test with `python3 -m http.server`.
+- Both videos on "Genie from the Lamp" play, as does the character animation
+  under 3D modeling.
+- Photo lightbox opens on click, closes on Escape.
+- Works at ~400px wide with no horizontal scroll.
 
-```bash
-git checkout main && git merge redesign-2026 && git push origin main
-```
+If a build ever fails looking for `next build` or a missing `package.json`, the
+Vercel project's framework preset is stale: dashboard → the portfolio project →
+Settings → **Builds and Deployment** → Framework Preset **Other**, clear the
+build command and output directory, redeploy. Do not add a `package.json` to
+satisfy it.
 
-The merge is the moment gloriashin.me changes. Everything before it is
-reversible.
-
-### 3. Check the Vercel framework preset
-
-The project was created as a Next.js project. `vercel.json` sets
-`"framework": null`, but if the build fails looking for `next build` or a
-missing `package.json`, go to the Vercel dashboard → the portfolio project →
-Settings → **Builds and Deployment** → set Framework Preset to **Other**, clear
-the build command and output directory, and redeploy.
-
-Do not add a `package.json` to satisfy a stale preset — fix the preset.
-
-### 4. Verify the deploy
-
-Open gloriashin.me and confirm:
-
-- Hero shader animates (pastel wash, pink/yellow/lilac). Falls back to a CSS
-  gradient if WebGL is unavailable — that fallback is intentional.
-- The teapot viewer under Projects → Computer graphics loads, drags to rotate,
-  and all four shading modes plus Wireframe work. It needs `fetch()` over HTTP,
-  so it will not work from `file://` — use `python3 -m http.server` to test
-  locally.
-- Both videos on the "Genie from the Lamp" card play, and the character
-  animation under 3D modeling plays.
-- Photo lightbox opens on click and closes on Escape.
-- Page works at ~400px wide with no horizontal scroll.
-
-## Known follow-ups
+## Open follow-ups
 
 - **`spec-extract` repo visibility.** The Source link on the lead project card
   points at <https://github.com/bestcreator01/spec-extract>. If that repo is
-  private, the link 404s for every visitor. Make it public or remove the link.
-- **Phone number** is deliberately not on the page (scraping). The résumé has
-  it. Add it to the contact section only if asked.
-- **Commit authorship.** `3cd0109` was authored as `g.shin@xsolla.com`. The
-  owner has said they don't mind. Don't rewrite history over it.
+  private the link 404s for every visitor, and it is the first project anyone
+  sees.
+- **Phone number** is deliberately absent (scraping). The résumé has it. Add it
+  to the contact section only if asked.
+- **Commit authorship** on this repo is `g.shin@xsolla.com`. The owner has said
+  they don't mind. Don't rewrite history over it.
 
 ## Conventions
 
 - **Palette.** Five ship in the CSS; Pastel is the default. Switch by setting
   `data-palette` on `<html>`: `riso`, `sage`, `butter`, `plum`, `violet`. The
-  page tokens and the hero shader both follow it. Don't hand-edit hex values —
-  change the tokens in `:root`.
-- **Images.** Resize to ~1200px on the long edge, JPEG quality ~80. Existing
-  ones are 30–170 KB. Put them in `img/`, reference as `img/name.jpg`.
-  `vercel.json` caches `/img` for a year, so give an edited image a new
-  filename rather than reusing one.
+  page tokens and the hero shader both follow it. Change tokens in `:root`,
+  never hand-edit hex values in component rules.
+- **Images.** ~1200px long edge, JPEG quality ~80; existing ones are 30–170 KB.
+  Put them in `img/`, reference as `img/name.jpg`. `vercel.json` caches `/img`
+  for a year, so give an edited image a **new filename** rather than reusing
+  one.
 - **Adding a project.** Copy an existing `<article class="panel work">` block
-  and swap the image, title and text. The grid reflows on its own. The
-  `.metrics` row pattern is for projects with real numbers.
+  and swap image, title and text; the grid reflows on its own. The `.metrics`
+  row is for projects with real numbers behind them.
 - **External dependencies.** Google Fonts (Anybody, Manrope, JetBrains Mono)
-  and three.js r128 from cdnjs, which loads only when the teapot viewer
-  scrolls into view. Keep it that way; don't bundle three.js into the page.
+  and three.js r128 from cdnjs, which loads only when the teapot viewer scrolls
+  into view. Keep it lazy; don't bundle it.
 - **`img/gfx/teapot.txt`** is base64 of a binary vertex buffer, not editable
   text. It came from `teapot.obj` in the owner's Computer Graphics Project 4.
-  The mesh is Z-up and is rotated −90° about X at load; don't "fix" that.
+  The mesh is Z-up and is rotated −90° about X at load. Don't "fix" that.
 
 ## Section map for `index.html`
 
@@ -125,8 +105,13 @@ Open gloriashin.me and confirm:
 | About + timeline  | `id="about"`             |
 | Contact           | `id="contact"`           |
 
-## Content rule
+## Content rules
 
-The résumé is one page and gets trimmed for space. **The site is not.** When
-syncing from a new résumé, add and update, but do not delete existing detail
-just because the résumé dropped it.
+**The résumé is one page and gets trimmed for space. The site is not.** When
+syncing from a new résumé, add and update — never delete existing detail just
+because the résumé dropped it.
+
+**Mark unshipped work as unshipped.** The Xsolla Access bullets distinguish
+what is live from what is in review ("Building…", "now with database review").
+Keep that distinction accurate as things land; it is what makes the rest of the
+page credible in an interview.
